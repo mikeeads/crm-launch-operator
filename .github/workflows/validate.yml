@@ -35,15 +35,28 @@ jobs:
           assert len(manifest["releases"]) == 1
           release = manifest["releases"][0]
           assert release["edition"] == "lite"
+          assert plugin["version"] == manifest["version"] == release["version"]
           archive = root / "releases" / release["archive"]
           assert hashlib.sha256(archive.read_bytes()).hexdigest() == release["sha256"]
           assert archive.stat().st_size == release["bytes"]
+          assert (root / "SHA256SUMS").read_text() == f'{release["sha256"]}  releases/{archive.name}\n'
+          skill = plugin["name"]
+          assert release["skill_name"] == skill
+          folder = root / "skills" / skill
+          assert {"SKILL.md", "assets/crm-launch-check.md"} <= set(release["files"])
+          for source in (folder, root / "plugins" / skill / "skills" / skill):
+              files = [item.relative_to(source).as_posix() for item in source.rglob("*") if item.is_file()]
+              assert sorted(files) == sorted(release["files"])
           with zipfile.ZipFile(archive) as package:
-              names = package.namelist()
-              skill = release["skill_name"]
-              assert f"{skill}/SKILL.md" in names
-              assert all(name.startswith(f"{skill}/") for name in names)
-          skill_text = (root / "skills" / release["skill_name"] / "SKILL.md").read_text()
-          assert "crm.coach/try-pipedrive" in skill_text
-          assert "your price is not increased" in skill_text
+              assert sorted(package.namelist()) == sorted(f"{skill}/{name}" for name in release["files"])
+              for name in release["files"]:
+                  data = package.read(f"{skill}/{name}")
+                  assert data == (folder / name).read_bytes()
+                  assert data == (root / "plugins" / skill / "skills" / skill / name).read_bytes()
+                  if name.endswith(".md"):
+                      for route in ("crm.coach/try-", "crm.coach/meet", "crm.coach/book"):
+                          assert route not in data.decode().lower(), name
+          skill_text = (folder / "SKILL.md").read_text()
+          assert "assets/crm-launch-check.md" in skill_text
+          assert "https://crm.coach/launch-operator" in skill_text
           PY

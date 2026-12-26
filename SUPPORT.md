@@ -1,8 +1,8 @@
 # Support
 
-Lite is self-serve and intentionally has no automatic support workflow or ongoing implementation
-obligation. Start with the [installation and recovery guide](https://www.crm.coach/help/launch-operator-install),
-then check the repository issues for known problems.
+Start with the [Lite installation instructions](README.md#install-lite).
+If you already have `crm-launch-check.md`, keep it and restart in the same workspace.
+Check the repository issues for known problems.
 
 For a bug, open a GitHub issue with a small, sanitized reproduction. Never include passwords,
 tokens, session material, or customer data. For a private security or privacy report, follow

@@ -3,8 +3,8 @@
   "product": "CRM Launch Operator",
   "releases": [
     {
-      "archive": "crm-launch-operator-lite-1.2.0.zip",
-      "bytes": 3904,
+      "archive": "crm-launch-operator-lite-1.3.1.zip",
+      "bytes": 3861,
       "customer_name": "CRM Launch Operator Lite",
       "edition": "lite",
       "files": [
@@ -14,10 +14,10 @@
         "assets/crm-launch-check.md",
         "references/operating-standard.md"
       ],
-      "sha256": "233ed5356e08af18af4cd3a4635fc57a660f76735cf41b5eb9c5e06ea84a7070",
+      "sha256": "1a36fd0bc3bf1d9b1c1b04ab89ab23da049d25f961a8efbedb404af9c0a43180",
       "skill_name": "crm-launch-operator-lite",
-      "version": "1.2.0"
+      "version": "1.3.1"
     }
   ],
-  "version": "1.2.0"
+  "version": "1.3.1"
 }

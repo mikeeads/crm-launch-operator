@@ -20,8 +20,7 @@ It does not log into or operate your CRM. Your answers stay in the workspace whe
 
 Lite is available as a Codex Git marketplace plugin and as a standalone skill
 ZIP for Codex, Claude, and other compatible skill hosts. Lite has no network
-tools, CRM connection, or automatic support workflow. The public OpenAI plugin
-directory listing is pending.
+tools, CRM connection, or automatic support workflow.
 
 ### Codex plugin
 
@@ -32,10 +31,9 @@ codex plugin marketplace add https://github.com/mikeeads/crm-launch-operator.git
 codex plugin add crm-launch-operator-lite@crm-launch-operator
 ```
 
-Version 1.2.0 was verified with Codex CLI `0.159.2` and `gpt-6.1-sol`, including
-a fresh start, saved answer, and fresh resume. Earlier `gpt-5.6-sol` marketplace
-runs failed to read the installed skill; use the standalone ZIP if that route
-does not load the skill in your host.
+We tested Lite 1.3.1 with Codex CLI `0.180.0-alpha.5.1` and `gpt-6.3-astra`.
+In three separate sessions, Codex created the checklist, saved one answer
+and picked up at the next question without changing that answer.
 
 Start a new thread so Codex picks up the installed skill, then say:
 
@@ -44,6 +42,11 @@ Start a new thread so Codex picks up the installed skill, then say:
 If Codex says the skill instructions are unavailable or no
 `crm-launch-check.md` file appears, the activation failed.
 A plausible question without that file is not activation.
+If the plugin fails to load, try the [standalone ZIP](#codex).
+
+To return later, open the same workspace in a new thread and say:
+
+> Use $crm-launch-operator-lite to continue from my saved crm-launch-check.md. Ask me the next unanswered question.
 
 ### Codex
 
@@ -67,7 +70,7 @@ Launching HubSpot or Pipedrive? There is a fuller version with platform-specific
 
 [Ask for the free full edition](https://crm.coach/launch-operator)
 
-Lite is useful on its own. The full edition is there when you want to work through the implementation and reach a clear launch decision.
+Keep your `crm-launch-check.md` file. If you use the full guide, you can choose which answers to carry over. You and your team still test the workflow, and you make the launch decision.
 
 ## Safety and privacy
 
